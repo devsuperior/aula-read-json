@@ -1,18 +1,14 @@
 import json
-from dateutil import parser
+from datetime import datetime
 
-with open('file.json', 'r') as file:
+with open('file.json','r') as file:
     jsonData = json.load(file)
 
-def parse_timestamp(timestamp):
-    return parser.isoparse(timestamp)
-
 for course in jsonData:
-    print(f"Curso: {course['title']}")
+    print(f'Curso: {course['id']} - {course['title']}')
 
     for lesson in course['lessons']:
-        print(f"  Aula {lesson['id']}: {lesson['title']}")
-        print(f"    Media: {lesson['media']}")
-        print(f"    Timestamp: {parse_timestamp(lesson['timestamp'])}")
-
-    print()
+        print(f'    Aula {lesson['id']}: {lesson['title']}')
+        print(f'        Media: {lesson['media']}')
+        print(f'        Timestamp: {datetime.fromisoformat(lesson['timestamp']).astimezone()}')
+        
